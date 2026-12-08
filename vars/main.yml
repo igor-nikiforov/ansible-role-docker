@@ -1,0 +1,9 @@
+---
+# Directory under https://download.docker.com/linux/ that serves the Docker
+# repository: "alma" for AlmaLinux, "rhel" for RHEL 8 and later, otherwise the
+# lower-case distribution name (centos, fedora, rocky). RHEL 7 keeps the old
+# value because the "rhel" directory has no RHEL 7 x86_64 packages.
+docker_rpm_repo_dir: >-
+  {{ 'alma' if ansible_distribution == 'AlmaLinux'
+  else 'rhel' if (ansible_distribution == 'RedHat' and ansible_distribution_major_version | int >= 8)
+  else ansible_distribution | lower }}
